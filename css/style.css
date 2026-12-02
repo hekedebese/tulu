@@ -243,6 +243,11 @@ h3 { font-size: 17px; }
 .footer__logo { font: 300 34px/1 var(--logo); color: var(--cream); margin-bottom: 16px; }
 .footer__logo span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .35em; text-transform: uppercase; color: var(--terra); }
 .footer__copy { margin-top: 24px !important; font-size: 12px; opacity: .6; }
+.footer__demo {
+  display: inline-block; margin-top: 14px !important; padding: 6px 14px;
+  border: 1px solid rgba(250, 246, 241, .2); border-radius: 999px;
+  font-size: 12px; opacity: .75;
+}
 
 /* ===== Плавающая кнопка звонка (только мобила) ===== */
 .call-fab { display: none; }
