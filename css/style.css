@@ -66,15 +66,21 @@ h3 { font-size: 17px; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--pad);
   color: #fff;
-  transition: background .35s, color .35s, box-shadow .35s;
+  transition: color .35s;
 }
-.header.is-solid {
+/* Фон и блюр — на псевдоэлементе, а НЕ на самой шапке:
+   backdrop-filter на .header делает её контейнером для position:fixed детей,
+   и мобильное меню (#nav) сжималось до высоты шапки. */
+.header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(250, 246, 241, .94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: var(--ink);
   box-shadow: 0 1px 0 var(--line);
+  opacity: 0; transition: opacity .35s;
 }
+.header.is-solid { color: var(--ink); }
+.header.is-solid::before { opacity: 1; }
 .logo { display: flex; align-items: flex-start; gap: 2px; text-decoration: none; color: inherit; }
 .header.is-solid .logo { color: var(--terra); }
 .logo__word { font: 300 30px/1 var(--logo); letter-spacing: .04em; }
