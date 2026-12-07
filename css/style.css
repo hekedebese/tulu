@@ -205,6 +205,10 @@ h3 { font-size: 17px; }
 .menu__price { font-weight: 600; color: var(--terra-dark); white-space: nowrap; }
 .menu__desc { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 .menu__note { text-align: center; margin: 40px 0 0; color: var(--muted); font-size: 13px; }
+.menu__note[hidden] { display: none; }
+/* Режим без цен: вместо точек до цены — тонкая линия под позицией */
+.menu--no-prices .menu__item { border-bottom: 1px dotted rgba(58, 42, 34, .22); }
+.menu--no-prices .menu__group .menu__item:last-child { border-bottom: 0; }
 
 /* ===== О нас ===== */
 .about {

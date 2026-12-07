@@ -65,15 +65,24 @@ restart();
 const tabsWrap = document.getElementById("menuTabs");
 const list = document.getElementById("menuList");
 
+// Показывать цены в меню? Сами цены остаются в menu-data.js —
+// чтобы вернуть их на сайт, поменяй false на true.
+const SHOW_PRICES = false;
+
 const fmt = (n) => `${n.toLocaleString("tr-TR")} ₺`;
 
+list.classList.toggle("menu--no-prices", !SHOW_PRICES);
+document.querySelector(".menu__note").hidden = !SHOW_PRICES; // строка про KDV нужна только с ценами
+
 function itemHTML(item) {
+  const price = SHOW_PRICES
+    ? `<span class="menu__dots"></span><span class="menu__price">${fmt(item.price)}</span>`
+    : "";
   return `
     <div class="menu__item">
       <div class="menu__line">
         <span class="menu__name">${item.name}</span>
-        <span class="menu__dots"></span>
-        <span class="menu__price">${fmt(item.price)}</span>
+        ${price}
       </div>
       ${item.desc ? `<p class="menu__desc">${item.desc}</p>` : ""}
     </div>`;
