@@ -529,6 +529,12 @@ body:not(.winter) .winter-only { display: none !important; }
   .lightbox__nav { top: auto; bottom: 20px; transform: none; }
   .lightbox__nav--prev { left: calc(50% - 64px); }
   .lightbox__nav--next { right: calc(50% - 64px); }
+  /* Фото — строго между крестиком (сверху) и стрелками (снизу), кнопки не перекрывают фото и подпись */
+  .lightbox { padding: 80px 14px 92px; }
+  .lightbox__fig { max-width: 100%; }
+  .lightbox__fig img { max-height: calc(100vh - 206px); max-height: calc(100svh - 206px); }
+  .lightbox__fig figcaption { margin-top: 10px; }
+  .lightbox__close { top: 14px; right: 14px; }
 
   .call-fab {
     display: grid; place-items: center;
