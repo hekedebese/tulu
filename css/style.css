@@ -330,6 +330,7 @@ body:not(.winter) .winter-only { display: none !important; }
 }
 .review__stars { color: var(--amber); letter-spacing: 3px; font-size: 16px; }
 .review__text { flex: 1; margin: 14px 0 20px; font: italic 500 21px/1.4 var(--serif); color: var(--text); }
+.review--long .review__text { font-size: 18px; }
 .review__who { margin: 0; font-size: 14px; color: var(--muted); }
 .review__who b { color: var(--text); font-weight: 600; }
 .reviews__nav {
@@ -469,6 +470,7 @@ body:not(.winter) .winter-only { display: none !important; }
 
   .reviews__nav { display: none; }
   .review__text { font-size: 19px; }
+  .review--long .review__text { font-size: 17px; }
 
   .contact__actions .btn { flex: 1 1 auto; }
   .contact__map, .contact__map iframe { min-height: 300px; }

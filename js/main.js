@@ -255,8 +255,9 @@ if (hasReviews) {
   section.hidden = false;
   track.innerHTML = reviews.map((r) => {
     const stars = Math.max(0, Math.min(5, Number(r.rating) || 0));
+    const long = String(r.text).length > 200 ? " review--long" : ""; // длинные — мельче, чтобы карточки не раздувались
     return `
-      <figure class="review">
+      <figure class="review${long}">
         <div class="review__stars" aria-label="${stars} / 5">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
         <blockquote class="review__text">“${esc(r.text)}”</blockquote>
         <figcaption class="review__who"><b>${esc(r.name)}</b> · Google yorumu${r.when ? ` · ${esc(r.when)}` : ""}</figcaption>
