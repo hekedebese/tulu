@@ -13,15 +13,16 @@
   <meta property="og:url" content="https://hekedebese.github.io/tulu/">
   <meta property="og:title" content="Tulu — All Day Dining">
   <meta property="og:description" content="Sabah kahvesinden gece kokteyline. Menü, saatler ve konum tek sayfada.">
-  <meta property="og:image" content="https://hekedebese.github.io/tulu/img/cocktails.jpg">
-  <meta property="og:image:width" content="768">
-  <meta property="og:image:height" content="1024">
+  <meta property="og:image" content="https://hekedebese.github.io/tulu/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="tr_TR">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316110E'/%3E%3Cg stroke='%23D8A657' stroke-width='2.4' stroke-linecap='round'%3E%3Cline x1='20' y1='30' x2='20' y2='9'/%3E%3Cline x1='20' y1='30' x2='11' y2='12'/%3E%3Cline x1='20' y1='30' x2='29' y2='12'/%3E%3Cline x1='20' y1='30' x2='6' y2='19'/%3E%3Cline x1='20' y1='30' x2='34' y2='19'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261210b">
+  <link rel="preload" as="image" href="img/hero-cocktail.jpg">
+  <link rel="stylesheet" href="css/style.css?v=20261210c">
 </head>
 <!-- ЗИМНЯЯ ТЕМА: класс "winter" на body включает огоньки и зимний блок.
      После января просто удали слово winter — всё зимнее исчезнет. -->
@@ -65,9 +66,9 @@
 
       <div class="hero__collage">
         <div class="hero__main">
-          <div class="hero__slide is-active" style="background-image:url(img/cocktail-yellow.jpg)"></div>
-          <div class="hero__slide" style="background-image:url(img/interior-loft.jpg)"></div>
-          <div class="hero__slide" style="background-image:url(img/bar-counter.jpg)"></div>
+          <div class="hero__slide is-active" style="background-image:url(img/hero-cocktail.jpg)"></div>
+          <div class="hero__slide" style="background-image:url(img/hero-fish.jpg)"></div>
+          <div class="hero__slide" style="background-image:url(img/hero-hall.jpg)"></div>
           <div class="hero__shade"></div>
           <div class="hero__dots" id="heroDots" aria-hidden="true"></div>
         </div>
@@ -94,15 +95,15 @@
 
       <div class="day">
         <article class="day__card reveal">
-          <img src="img/terrace-dessert.jpg" alt="Buzlu kahve ve cheesecake" loading="lazy">
+          <img src="img/day-breakfast.jpg" alt="Kahvaltı masası: kruvasan, kahve ve daha fazlası" loading="lazy">
           <div class="day__text">
             <p class="day__time">Sabah · 09:00'dan itibaren</p>
-            <h3>Kahve ve tatlı</h3>
-            <p>Güne bir kahve ve tatlıyla, acele etmeden başlayın.</p>
+            <h3>Kahvaltı ve kahve</h3>
+            <p>Güne bir kahvaltı ve kahveyle, acele etmeden başlayın.</p>
           </div>
         </article>
         <article class="day__card reveal">
-          <img src="img/food-share.jpg" alt="Burger, patates, karides ve çıtır atıştırmalıklar" loading="lazy">
+          <img src="img/day-lunch.jpg" alt="Öğle masası: paylaşmalık tabaklar ve içecekler" loading="lazy">
           <div class="day__text">
             <p class="day__time">Öğle</p>
             <h3>Paylaşmalık tabaklar</h3>
@@ -110,7 +111,7 @@
           </div>
         </article>
         <article class="day__card reveal">
-          <img src="img/cocktails.jpg" alt="Barda kokteyller, zeytin ve kuruyemiş" loading="lazy">
+          <img src="img/day-cocktails.jpg" alt="İki kokteyl, çini altlıklar üzerinde" loading="lazy">
           <div class="day__text">
             <p class="day__time">Akşam · 00:30'a kadar</p>
             <h3>Kokteyl ve sohbet</h3>
@@ -148,24 +149,39 @@
         <p class="section__lead">Yüksek tavanlar, tuğla duvarlar, yumuşak ışıklar. Sabahın ilk kahvesinden gecenin son kadehine kadar, acele etmeden oturabileceğiniz bir yer.</p>
       </div>
 
-      <div class="gallery reveal" id="gallery">
-        <button class="gallery__item g-wide" type="button"><img src="img/interior-shelves.jpg" alt="Işıklı raflar ve tuğla duvar" loading="lazy"></button>
-        <button class="gallery__item g-tall" type="button"><img src="img/interior-loft.jpg" alt="Yüksek tavanlı salon" loading="lazy"></button>
-        <button class="gallery__item g-tall" type="button"><img src="img/wine-table.jpg" alt="Şarap, meyve ve mezeler" loading="lazy"></button>
-        <button class="gallery__item" type="button"><img src="img/negroni.jpg" alt="Kokteyl, şarap ve ekmek" loading="lazy"></button>
-        <button class="gallery__item" type="button"><img src="img/pancar.jpg" alt="Labne üzerinde pancar" loading="lazy"></button>
-        <button class="gallery__item g-big" type="button"><img src="img/table-night.jpg" alt="Akşam masası: mezeler ve içecekler" loading="lazy"></button>
-        <button class="gallery__item g-tall" type="button"><img src="img/profiterol.jpg" alt="Çikolata soslu profiterol" loading="lazy"></button>
-        <button class="gallery__item g-tall" type="button"><img src="img/kahve.jpg" alt="Türk kahvesi" loading="lazy"></button>
+      <div class="gallery reveal" id="gallery" data-lb>
+        <button class="gallery__item lb-item g-big" type="button"><img src="img/g-hall.jpg" alt="Akşam, tuğla duvarlı salon" loading="lazy"></button>
+        <button class="gallery__item lb-item g-tall" type="button"><img src="img/g-terrace.jpg" alt="Işıklarla süslü cam salon" loading="lazy"></button>
+        <button class="gallery__item lb-item g-tall" type="button"><img src="img/g-drinks.jpg" alt="Güneşte iki içecek" loading="lazy"></button>
+        <button class="gallery__item lb-item" type="button"><img src="img/g-burgers.jpg" alt="Burgerler" loading="lazy"></button>
+        <button class="gallery__item lb-item" type="button"><img src="img/g-tiramisu.jpg" alt="Tiramisu" loading="lazy"></button>
+        <button class="gallery__item lb-item g-wide" type="button"><img src="img/g-table.jpg" alt="Öğle masası" loading="lazy"></button>
+        <button class="gallery__item lb-item g-wide" type="button"><img src="img/g-tenders.jpg" alt="Çıtır tavuk ve içecekler" loading="lazy"></button>
+        <button class="gallery__item lb-item g-wide" type="button"><img src="img/g-burger.jpg" alt="Burger" loading="lazy"></button>
       </div>
     </section>
 
     <!-- МЕНЮ -->
     <section class="section section--tint" id="menu">
+      <div class="section__head reveal">
+        <p class="kicker">Menü</p>
+        <h2>Mutfaktan</h2>
+        <p class="section__lead">Sabah kahvaltısından gece tatlısına, mutfağımızdan birkaç tabak.</p>
+      </div>
+
+      <div class="food reveal" data-lb>
+        <button class="food__item lb-item" type="button"><img src="img/food-breakfast.jpg" alt="Kahvaltı tabağı" loading="lazy"></button>
+        <button class="food__item lb-item" type="button"><img src="img/food-toast.jpg" alt="Sabah sofrası" loading="lazy"></button>
+        <button class="food__item lb-item" type="button"><img src="img/food-burgers.jpg" alt="Burgerler" loading="lazy"></button>
+        <button class="food__item lb-item" type="button"><img src="img/food-corn.jpg" alt="Mısır, rendelenmiş peynir ve sos" loading="lazy"></button>
+        <button class="food__item lb-item" type="button"><img src="img/food-pancakes.jpg" alt="Dulce de Leche Pancakes" loading="lazy"><span class="food__name" lang="en">Dulce de Leche Pancakes</span></button>
+        <button class="food__item lb-item" type="button"><img src="img/food-tiramisu.jpg" alt="Tiramisu" loading="lazy"><span class="food__name">Tiramisu</span></button>
+      </div>
+
       <div class="menu-wrap">
         <div class="menu-main">
           <div class="section__head section__head--left reveal">
-            <p class="kicker">Menü</p>
+            <p class="kicker">İçecekler</p>
             <h2>Ne içmek istersiniz?</h2>
           </div>
           <div class="tabs" id="menuTabs" role="tablist"></div>
@@ -174,7 +190,7 @@
           <p class="menu__note">Fiyatlarımıza KDV dahildir · Fiyat güncelleme tarihi: 15.10.2026</p>
         </div>
         <div class="menu-photo reveal">
-          <img src="img/bar-snacks.jpg" alt="Barda kokteyller ve kuruyemiş" loading="lazy">
+          <img src="img/menu-cocktail.jpg" alt="Loş ışıkta bir kokteyl" loading="lazy">
         </div>
       </div>
     </section>
@@ -264,8 +280,8 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
   </a>
 
-  <script src="js/menu-data.js?v=20261210b"></script>
-  <script src="js/reviews-data.js?v=20261210b"></script>
-  <script src="js/main.js?v=20261210b"></script>
+  <script src="js/menu-data.js?v=20261210c"></script>
+  <script src="js/reviews-data.js?v=20261210c"></script>
+  <script src="js/main.js?v=20261210c"></script>
 </body>
 </html>

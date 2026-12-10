@@ -108,8 +108,8 @@ function updateStatus() {
 updateStatus();
 setInterval(updateStatus, 60000);
 
-// ===== Галерея: фото на весь экран =====
-const gItems = [...document.querySelectorAll(".gallery__item")];
+// ===== Фото на весь экран (галерея и блок еды — каждый листается внутри себя) =====
+let gItems = [];
 const lb = document.getElementById("lightbox");
 const lbImg = document.getElementById("lbImg");
 const lbCap = document.getElementById("lbCap");
@@ -138,7 +138,10 @@ function lbStep(d) {
   lbIndex = (lbIndex + d + gItems.length) % gItems.length;
   lbShow();
 }
-gItems.forEach((b, i) => b.addEventListener("click", () => lbOpen(i)));
+document.querySelectorAll("[data-lb]").forEach((group) => {
+  const items = [...group.querySelectorAll(".lb-item")];
+  items.forEach((b, i) => b.addEventListener("click", () => { gItems = items; lbOpen(i); }));
+});
 lbClose.addEventListener("click", lbCloseFn);
 document.getElementById("lbPrev").addEventListener("click", () => lbStep(-1));
 document.getElementById("lbNext").addEventListener("click", () => lbStep(1));
