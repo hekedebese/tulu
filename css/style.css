@@ -144,13 +144,14 @@ body:not(.winter) .winter-only { display: none !important; }
 .status.is-open i { background: #9BE38A; box-shadow: 0 0 0 4px rgba(155, 227, 138, .18); }
 .status.is-closed i { background: #E8907A; }
 
-/* Композиция справа: большая арка (как восходящее солнце) + круглое фото на её краю */
+/* Справа — одно большое фото аркой (как восходящее солнце) */
 .hero__collage {
   position: relative; z-index: 2; grid-column: 2; grid-row: 1;
   height: min(78svh, 720px);
 }
 .hero__main {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 76%;
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(100%, calc(min(78svh, 720px) * .92)); /* на всю колонку, но арка остаётся вытянутой вверх */
   border-radius: 260px 260px 18px 18px;
   overflow: hidden; background: var(--card);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 140px rgba(216, 166, 87, .10);
@@ -163,14 +164,6 @@ body:not(.winter) .winter-only { display: none !important; }
 }
 .hero__slide.is-active { opacity: 1; transform: scale(1); }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 17, 14, .55), transparent 35%); }
-.hero__tile {
-  position: absolute; z-index: 3; left: 0; bottom: 9%;
-  width: 36%; aspect-ratio: 1;
-  border-radius: 50%; overflow: hidden; background: var(--card);
-  border: 7px solid var(--bg);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
-}
-.hero__tile img { width: 100%; height: 100%; object-fit: cover; }
 
 .hero__dots { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; }
 .hero__dots span { width: 24px; height: 3px; border-radius: 2px; background: rgba(242, 232, 220, .35); transition: background .3s, width .3s; }
@@ -422,7 +415,6 @@ body:not(.winter) .winter-only { display: none !important; }
   }
   .hero__collage { position: absolute; inset: 0; height: auto; }
   .hero__main { inset: 0; width: auto; border-radius: 0; box-shadow: none; }
-  .hero__tile { display: none; }
   /* Фото темнее, особенно там, где текст — чтобы буквы читались чётко */
   .hero__slide { filter: brightness(.82); }
   .hero__shade {
