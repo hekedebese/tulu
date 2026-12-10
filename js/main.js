@@ -273,11 +273,19 @@ if (hasReviews) {
     if (track.scrollLeft >= max) track.scrollTo({ left: 0 });
     else track.scrollBy({ left: stepPx() });
   };
-  let auto = null;
-  const stopAuto = () => { clearInterval(auto); auto = null; };
+  // Автолистание идёт только пока блок отзывов на экране: человек доходит до блока — видит первый отзыв.
+  // Любое касание/клик — автолистание выключается насовсем.
+  let auto = null, inView = false;
+  let stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pauseAuto = () => { clearInterval(auto); auto = null; };
+  const startAuto = () => { if (!auto && !stopped && inView) auto = setInterval(advance, 6500); };
+  const stopAuto = () => { stopped = true; pauseAuto(); };
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView) startAuto(); else pauseAuto();
+  }, { threshold: 0.5 }).observe(track);
   document.getElementById("revPrev").addEventListener("click", () => { stopAuto(); track.scrollBy({ left: -stepPx() }); });
   document.getElementById("revNext").addEventListener("click", () => { stopAuto(); advance(); });
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) auto = setInterval(advance, 6500);
   ["pointerdown", "touchstart", "wheel", "mouseenter", "focusin"].forEach((ev) =>
     track.addEventListener(ev, stopAuto, { passive: true }));
 }

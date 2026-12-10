@@ -203,7 +203,7 @@ body:not(.winter) .winter-only { display: none !important; }
 .day__card:hover img { transform: scale(1.05); }
 .day__card::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(16, 11, 8, .92) 0%, rgba(16, 11, 8, .45) 38%, transparent 62%);
+  background: linear-gradient(to top, rgba(16, 11, 8, .92) 0%, rgba(16, 11, 8, .66) 35%, rgba(16, 11, 8, .42) 65%, rgba(16, 11, 8, .32) 100%);
 }
 .day__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 26px 24px; }
 .day__time { margin: 0 0 8px; font: 400 12px/1 var(--logo); letter-spacing: .24em; text-transform: uppercase; color: var(--amber); }
@@ -234,7 +234,7 @@ body:not(.winter) .winter-only { display: none !important; }
   box-shadow: 0 0 120px rgba(216, 166, 87, .14);
   max-width: 460px; justify-self: center; width: 100%;
 }
-.kis__img img { width: 100%; height: 100%; object-fit: cover; }
+.kis__img img { width: 100%; height: 100%; object-fit: cover; object-position: left center; } /* слева на фото наклейка с Сантой — не обрезать */
 .kis__text h2 { margin-bottom: 20px; }
 .kis__text p { color: var(--muted); font-size: 18px; }
 .kis__text .btn { margin-top: 18px; }
@@ -348,7 +348,8 @@ body:not(.winter) .winter-only { display: none !important; }
 /* ===== Отзывы ===== */
 .reviews__wrap { position: relative; max-width: 1240px; margin: 0 auto; }
 .reviews__track {
-  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
   padding: 4px 2px 12px; scrollbar-width: none;
 }
 .reviews__track::-webkit-scrollbar { display: none; }
@@ -439,8 +440,8 @@ body:not(.winter) .winter-only { display: none !important; }
   .hero__slide { filter: brightness(.82); }
   .hero__shade {
     background: linear-gradient(to top,
-      var(--bg) 0%, rgba(16, 11, 8, .88) 30%, rgba(16, 11, 8, .66) 52%,
-      rgba(16, 11, 8, .40) 74%, rgba(16, 11, 8, .55) 100%);
+      var(--bg) 0%, rgba(16, 11, 8, .9) 28%, rgba(16, 11, 8, .74) 50%,
+      rgba(16, 11, 8, .6) 72%, rgba(16, 11, 8, .62) 100%);
   }
   .bokeh { z-index: 2; }
   .hero__content { padding: 0 var(--pad) 72px; max-width: 640px; }
@@ -460,7 +461,7 @@ body:not(.winter) .winter-only { display: none !important; }
 /* ===== Телефон ===== */
 @media (max-width: 720px) {
   .food {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1);
     padding: 0 var(--pad) 6px; gap: 10px; scrollbar-width: none;
   }
@@ -469,13 +470,18 @@ body:not(.winter) .winter-only { display: none !important; }
   :root { --header-h: 60px; }
 
   .burger {
-    display: flex; flex-direction: column; justify-content: center; gap: 7px;
-    width: 44px; height: 44px; padding: 0 10px; margin-right: -10px;
-    background: none; border: 0; color: inherit; cursor: pointer; position: relative; z-index: 2;
+    display: block; width: 44px; height: 44px; padding: 0; margin-right: -10px;
+    -webkit-appearance: none; appearance: none;
+    background: none; border: 0; border-radius: 0; color: var(--text); cursor: pointer; position: relative; z-index: 2;
   }
-  .burger span { display: block; height: 1.5px; background: currentColor; transition: transform .3s; }
-  .burger[aria-expanded="true"] span:first-child { transform: translateY(4.25px) rotate(45deg); }
-  .burger[aria-expanded="true"] span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  .burger span {
+    position: absolute; left: 10px; width: 24px; height: 2px; border-radius: 1px;
+    background: var(--text); transition: transform .3s;
+  }
+  .burger span:first-child { top: 17px; }
+  .burger span:last-child { top: 25px; }
+  .burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
   .nav {
     position: fixed; inset: 0; z-index: 1;
@@ -494,7 +500,7 @@ body:not(.winter) .winter-only { display: none !important; }
 
   /* Время дня — карусель со свайпом */
   .day {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; gap: 12px;
     scrollbar-width: none;
   }
@@ -506,7 +512,7 @@ body:not(.winter) .winter-only { display: none !important; }
 
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 8px; }
 
-  .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--pad) * -1) 24px; padding: 0 var(--pad) 4px; scrollbar-width: none; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; margin: 0 calc(var(--pad) * -1) 24px; padding: 0 var(--pad) 4px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 0 0 auto; }
   .menu.is-collapsed { max-height: 430px; }
