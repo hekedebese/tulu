@@ -37,9 +37,4 @@ const REVIEWS = [
     rating: 4,
     text: "Biz kız arkadaşımla birlikte akşam yemeği için geldik çalışanlar çok ilgili özellikle derviş bey  bizimle  çok güzel ilgilendi yani böyle güzel ilgilenmeye devam ederlerse her zaman gitmeyi de düşünüyoruz",
   },
-  {
-    name: "Mehmet B.",
-    rating: 5,
-    text: "Mekan gayet güzel ve başarılı çalışanlar güzel yüzlü ve anlayışlı müşteriye değer veriyorlar fiyatlar gayet iyi iki kişi 2 şer kadeh içse 3 bini geçmiyor müzik güzel… umarım kendini bozmaz ve böyle güzel gider bizde sürekli gideceğiz…",
-  },
 ];
