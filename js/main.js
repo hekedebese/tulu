@@ -2,12 +2,21 @@
 const header = document.getElementById("header");
 const callFab = document.querySelector(".call-fab");
 
+// В контактах и ниже кнопка звонка не нужна (там свои «Ara» и WhatsApp) — прячем, чтобы не перекрывала их
+let pastContacts = false;
+
 function onScroll() {
-  header.classList.toggle("is-solid", window.scrollY > 40);
-  callFab.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8);
+  // фон шапки появляется почти сразу: на низких экранах текст первого экрана не проходит под прозрачным логотипом
+  header.classList.toggle("is-solid", window.scrollY > 10);
+  callFab.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8 && !pastContacts);
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+new IntersectionObserver(([e]) => {
+  pastContacts = e.isIntersecting || e.boundingClientRect.top < 0;
+  onScroll();
+}).observe(document.getElementById("iletisim"));
 
 // ===== Бургер-меню на телефоне =====
 const burger = document.getElementById("burger");
@@ -29,7 +38,18 @@ slides.forEach(() => dotsWrap.appendChild(document.createElement("span")));
 const dots = dotsWrap.querySelectorAll("span");
 let current = 0;
 dots[0].classList.add("is-active");
+
+// Второе и третье фото грузим только после загрузки страницы — первый экран показывается быстрее
+function loadRestSlides() {
+  document.querySelectorAll(".hero__slide source[data-srcset]").forEach((s) => { s.srcset = s.dataset.srcset; s.removeAttribute("data-srcset"); });
+  document.querySelectorAll(".hero__slide img[data-src]").forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+}
+if (document.readyState === "complete") loadRestSlides();
+else window.addEventListener("load", loadRestSlides);
+
+const slideReady = (s) => { const im = s.querySelector("img"); return im.complete && im.naturalWidth > 0; };
 setInterval(() => {
+  if (!slideReady(slides[(current + 1) % slides.length])) return; // следующее фото ещё грузится — ждём
   slides[current].classList.remove("is-active");
   dots[current].classList.remove("is-active");
   current = (current + 1) % slides.length;
@@ -118,7 +138,7 @@ let lbIndex = 0;
 
 function lbShow() {
   const img = gItems[lbIndex].querySelector("img");
-  lbImg.src = img.src;
+  lbImg.src = img.currentSrc || img.src; // currentSrc — то, что браузер реально выбрал в <picture> (WebP или JPG)
   lbImg.alt = img.alt;
   lbCap.textContent = img.alt;
 }

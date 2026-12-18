@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/hero-cocktail.jpg">
-  <link rel="stylesheet" href="css/style.css?v=20261210f">
+  <link rel="preload" as="image" href="img/hero-cocktail.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css?v=20261219a">
 </head>
 <!-- ЗИМНЯЯ ТЕМА: класс "winter" на body включает огоньки и зимний блок.
      После января просто удали слово winter — всё зимнее исчезнет. -->
@@ -66,9 +66,10 @@
 
       <div class="hero__collage">
         <div class="hero__main">
-          <div class="hero__slide is-active" style="background-image:url(img/hero-cocktail.jpg)"></div>
-          <div class="hero__slide" style="background-image:url(img/hero-fish.jpg)"></div>
-          <div class="hero__slide" style="background-image:url(img/hero-hall.jpg)"></div>
+          <!-- Первое фото грузится сразу, второе и третье — после загрузки страницы (data-src → src в main.js) -->
+          <div class="hero__slide is-active"><picture><source srcset="img/hero-cocktail.webp" type="image/webp"><img src="img/hero-cocktail.jpg" alt="" fetchpriority="high"></picture></div>
+          <div class="hero__slide"><picture><source data-srcset="img/hero-fish.webp" type="image/webp"><img data-src="img/hero-fish.jpg" alt=""></picture></div>
+          <div class="hero__slide"><picture><source data-srcset="img/hero-hall.webp" type="image/webp"><img data-src="img/hero-hall.jpg" alt=""></picture></div>
           <div class="hero__shade"></div>
           <div class="hero__dots" id="heroDots" aria-hidden="true"></div>
         </div>
@@ -95,7 +96,7 @@
 
       <div class="day">
         <article class="day__card reveal">
-          <img src="img/day-breakfast.jpg" alt="Kahvaltı masası: kruvasan, kahve ve daha fazlası" loading="lazy">
+          <picture><source srcset="img/day-breakfast.webp" type="image/webp"><img src="img/day-breakfast.jpg" alt="Kahvaltı masası: kruvasan, kahve ve daha fazlası" loading="lazy"></picture>
           <div class="day__text">
             <p class="day__time">Sabah · 09:00'dan itibaren</p>
             <h3>Kahvaltı ve kahve</h3>
@@ -103,7 +104,7 @@
           </div>
         </article>
         <article class="day__card reveal">
-          <img src="img/day-lunch.jpg" alt="Öğle masası: paylaşmalık tabaklar ve içecekler" loading="lazy">
+          <picture><source srcset="img/day-lunch.webp" type="image/webp"><img src="img/day-lunch.jpg" alt="Öğle masası: paylaşmalık tabaklar ve içecekler" loading="lazy"></picture>
           <div class="day__text">
             <p class="day__time">Öğle</p>
             <h3>Paylaşmalık tabaklar</h3>
@@ -111,7 +112,7 @@
           </div>
         </article>
         <article class="day__card reveal">
-          <img src="img/day-cocktails.jpg" alt="İki kokteyl, çini altlıklar üzerinde" loading="lazy">
+          <picture><source srcset="img/day-cocktails.webp" type="image/webp"><img src="img/day-cocktails.jpg" alt="İki kokteyl, çini altlıklar üzerinde" loading="lazy"></picture>
           <div class="day__text">
             <p class="day__time">Akşam · 00:30'a kadar</p>
             <h3>Kokteyl ve sohbet</h3>
@@ -130,7 +131,7 @@
 
       <div class="kis__inner">
         <div class="kis__img reveal">
-          <img src="img/winter-tree.jpg" alt="Tulu'da yılbaşı ağacı ve hediye kutuları" loading="lazy">
+          <picture><source srcset="img/winter-tree.webp" type="image/webp"><img src="img/winter-tree.jpg" alt="Tulu'da yılbaşı ağacı ve hediye kutuları" loading="lazy"></picture>
         </div>
         <div class="kis__text reveal">
           <p class="kicker">Kış akşamları</p>
@@ -150,14 +151,14 @@
       </div>
 
       <div class="gallery reveal" id="gallery" data-lb>
-        <button class="gallery__item lb-item g-big" type="button"><img src="img/g-hall.jpg" alt="Akşam, tuğla duvarlı salon" loading="lazy"></button>
-        <button class="gallery__item lb-item g-tall" type="button"><img src="img/g-terrace.jpg" alt="Işıklarla süslü cam salon" loading="lazy"></button>
-        <button class="gallery__item lb-item g-tall" type="button"><img src="img/g-drinks.jpg" alt="Güneşte iki içecek" loading="lazy"></button>
-        <button class="gallery__item lb-item" type="button"><img src="img/g-burgers.jpg" alt="Burgerler" loading="lazy"></button>
-        <button class="gallery__item lb-item" type="button"><img src="img/g-tiramisu.jpg" alt="Tiramisu" loading="lazy"></button>
-        <button class="gallery__item lb-item g-wide" type="button"><img src="img/g-table.jpg" alt="Öğle masası" loading="lazy"></button>
-        <button class="gallery__item lb-item g-wide" type="button"><img src="img/g-tenders.jpg" alt="Çıtır tavuk ve içecekler" loading="lazy"></button>
-        <button class="gallery__item lb-item g-wide" type="button"><img src="img/g-burger.jpg" alt="Burger" loading="lazy"></button>
+        <button class="gallery__item lb-item g-big" type="button"><picture><source srcset="img/g-hall.webp" type="image/webp"><img src="img/g-hall.jpg" alt="Akşam, tuğla duvarlı salon" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item g-tall" type="button"><picture><source srcset="img/g-terrace.webp" type="image/webp"><img src="img/g-terrace.jpg" alt="Işıklarla süslü cam salon" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item g-tall" type="button"><picture><source srcset="img/g-drinks.webp" type="image/webp"><img src="img/g-drinks.jpg" alt="Güneşte iki içecek" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item" type="button"><picture><source srcset="img/g-burgers.webp" type="image/webp"><img src="img/g-burgers.jpg" alt="Burgerler" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item" type="button"><picture><source srcset="img/g-tiramisu.webp" type="image/webp"><img src="img/g-tiramisu.jpg" alt="Tiramisu" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item g-wide" type="button"><picture><source srcset="img/g-table.webp" type="image/webp"><img src="img/g-table.jpg" alt="Öğle masası" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item g-wide" type="button"><picture><source srcset="img/g-tenders.webp" type="image/webp"><img src="img/g-tenders.jpg" alt="Çıtır tavuk ve içecekler" loading="lazy"></picture></button>
+        <button class="gallery__item lb-item g-wide" type="button"><picture><source srcset="img/g-burger.webp" type="image/webp"><img src="img/g-burger.jpg" alt="Burger" loading="lazy"></picture></button>
       </div>
     </section>
 
@@ -170,12 +171,12 @@
       </div>
 
       <div class="food reveal" data-lb>
-        <button class="food__item lb-item" type="button"><img src="img/food-breakfast.jpg" alt="Kahvaltı tabağı" loading="lazy"></button>
-        <button class="food__item lb-item" type="button"><img src="img/food-toast.jpg" alt="Sabah sofrası" loading="lazy"></button>
-        <button class="food__item lb-item" type="button"><img src="img/food-burgers.jpg" alt="Burgerler" loading="lazy"></button>
-        <button class="food__item lb-item" type="button"><img src="img/food-corn.jpg" alt="Mısır, rendelenmiş peynir ve sos" loading="lazy"></button>
-        <button class="food__item lb-item" type="button"><img src="img/food-pancakes.jpg" alt="Dulce de Leche Pancakes" loading="lazy"><span class="food__name" lang="en">Dulce de Leche Pancakes</span></button>
-        <button class="food__item lb-item" type="button"><img src="img/food-tiramisu.jpg" alt="Tiramisu" loading="lazy"><span class="food__name">Tiramisu</span></button>
+        <button class="food__item lb-item" type="button"><picture><source srcset="img/food-breakfast.webp" type="image/webp"><img src="img/food-breakfast.jpg" alt="Kahvaltı tabağı" loading="lazy"></picture></button>
+        <button class="food__item lb-item" type="button"><picture><source srcset="img/food-toast.webp" type="image/webp"><img src="img/food-toast.jpg" alt="Sabah sofrası" loading="lazy"></picture></button>
+        <button class="food__item lb-item" type="button"><picture><source srcset="img/food-burgers.webp" type="image/webp"><img src="img/food-burgers.jpg" alt="Burgerler" loading="lazy"></picture></button>
+        <button class="food__item lb-item" type="button"><picture><source srcset="img/food-corn.webp" type="image/webp"><img src="img/food-corn.jpg" alt="Mısır, rendelenmiş peynir ve sos" loading="lazy"></picture></button>
+        <button class="food__item lb-item" type="button"><picture><source srcset="img/food-pancakes.webp" type="image/webp"><img src="img/food-pancakes.jpg" alt="Dulce de Leche Pancakes" loading="lazy"></picture><span class="food__name" lang="en">Dulce de Leche Pancakes</span></button>
+        <button class="food__item lb-item" type="button"><picture><source srcset="img/food-tiramisu.webp" type="image/webp"><img src="img/food-tiramisu.jpg" alt="Tiramisu" loading="lazy"></picture><span class="food__name">Tiramisu</span></button>
       </div>
 
       <div class="menu-wrap">
@@ -190,7 +191,7 @@
           <p class="menu__note">Fiyatlarımıza KDV dahildir · Fiyat güncelleme tarihi: 15.10.2026</p>
         </div>
         <div class="menu-photo reveal">
-          <img src="img/menu-cocktail.jpg" alt="Loş ışıkta bir kokteyl" loading="lazy">
+          <picture><source srcset="img/menu-cocktail.webp" type="image/webp"><img src="img/menu-cocktail.jpg" alt="Loş ışıkta bir kokteyl" loading="lazy"></picture>
         </div>
       </div>
     </section>
@@ -220,7 +221,7 @@
         <div class="contact__info reveal">
           <div class="contact__row">
             <h3>Adres</h3>
-            <p>Avni Akyol Bulvarı, Bahçeşehir Gölet Parkı yanı<br>Başakşehir / İstanbul</p>
+            <p>Avni Akyol Bulvarı, Bahçeşehir Gölet&nbsp;Parkı&nbsp;yanı<br>Başakşehir / İstanbul</p>
           </div>
           <div class="contact__row">
             <h3>Çalışma Saatleri</h3>
@@ -280,8 +281,8 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
   </a>
 
-  <script src="js/menu-data.js?v=20261210f"></script>
-  <script src="js/reviews-data.js?v=20261210f"></script>
-  <script src="js/main.js?v=20261210f"></script>
+  <script src="js/menu-data.js?v=20261219a"></script>
+  <script src="js/reviews-data.js?v=20261219a"></script>
+  <script src="js/main.js?v=20261219a"></script>
 </body>
 </html>

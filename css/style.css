@@ -31,6 +31,8 @@ body {
   overflow-x: hidden;
 }
 img { display: block; max-width: 100%; }
+/* <picture> только выбирает WebP/JPG и не участвует в раскладке: img ведёт себя как прямой ребёнок блока */
+picture { display: contents; }
 a { color: inherit; }
 button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.12; }
@@ -163,6 +165,7 @@ body:not(.winter) .winter-only { display: none !important; }
   transition: opacity 1.4s ease, transform 7s linear;
 }
 .hero__slide.is-active { opacity: 1; transform: scale(1); }
+.hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .hero__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 17, 14, .55), transparent 35%); }
 
 .hero__dots { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; }
@@ -318,12 +321,14 @@ body:not(.winter) .winter-only { display: none !important; }
 .tab:hover { border-color: var(--amber); }
 .tab.is-active { background: var(--amber); border-color: var(--amber); color: var(--ink); }
 
-.menu { position: relative; columns: 1; animation: menuIn .45s ease; }
+/* без columns: с ним при свёрнутом меню следующая группа уезжала в невидимую вторую колонку и оставляла пустую дыру */
+.menu { position: relative; animation: menuIn .45s ease; }
 .menu.is-switching { animation: none; }
 .menu.is-collapsed {
   max-height: 470px; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-          mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  /* гаснет только последняя строка — без пустой «дыры» перед «Tümünü göster» */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .12));
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), rgba(0, 0, 0, .12));
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .menu__group { break-inside: avoid; margin-bottom: 28px; }
@@ -407,7 +412,7 @@ body:not(.winter) .winter-only { display: none !important; }
 .footer a { text-decoration: none; }
 .footer__logo { font: 300 34px/1 var(--logo); color: var(--terra); margin-bottom: 16px; }
 .footer__logo span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .35em; text-transform: uppercase; color: var(--amber); }
-.footer__copy { margin-top: 24px !important; font-size: 12px; opacity: .6; }
+.footer__copy { margin-top: 24px !important; font-size: 12px; opacity: .8; } /* .6 давало контраст 3.5:1 — мало для 12px */
 .footer__demo {
   display: inline-block; margin-top: 14px !important; padding: 6px 14px;
   border: 1px solid var(--line); border-radius: 999px;
@@ -433,7 +438,8 @@ body:not(.winter) .winter-only { display: none !important; }
   .food { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero {
     display: flex; align-items: flex-end;
-    padding: 0;
+    /* отступ сверху = шапка: на низких экранах (320x568, телефон боком) текст не залезает под логотип и меню */
+    padding: calc(var(--header-h) + 20px) 0 0;
     background: var(--bg);
   }
   .hero__collage { position: absolute; inset: 0; height: auto; }
